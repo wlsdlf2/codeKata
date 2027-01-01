@@ -1,0 +1,22 @@
+T = int(input())
+
+for t in range(T):
+    N, M = input().split()
+    N = int(N)
+    M = int(M)
+    A = list(map(int, input().split()))
+    B = list(map(int, input().split()))
+
+    max_mul = 0
+    for i in range(max(N, M) - min(N, M) + 1):
+        total = 0
+        for j in range(min(N, M)):
+            if N > M:
+                total += A[j + i] * B[j]
+            else:
+                total += A[j] * B[j + i]
+
+        if max_mul < total:
+            max_mul = total
+
+    print(f"#{t+1} {max_mul}")
