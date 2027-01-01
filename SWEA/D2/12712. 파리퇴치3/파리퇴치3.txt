@@ -1,0 +1,37 @@
+T = int(input())
+
+for t in range(T):
+    N, M = input().split()
+    N = int(N)
+    M = int(M)
+    board = []
+
+    for n in range(N):
+        board.append(list(map(int, input().split())))
+
+    dr = [-1, 1, 0, 0]
+    dc = [0, 0, -1, 1]
+    dr2 = [-1, -1, 1, 1]
+    dc2 = [-1, 1, -1, 1]
+
+    max_sum = 0
+
+    for r in range(N):
+        for c in range(N):
+            sum1 = board[r][c]
+            sum2 = board[r][c]
+            for i in range(4):
+                for j in range(1, M):
+                    nr = r + dr[i] * j
+                    nc = c + dc[i] * j
+                    nr2 = r + dr2[i] * j
+                    nc2 = c + dc2[i] * j
+
+                    if 0 <= nr < N and 0 <= nc < N:
+                        sum1 += board[nr][nc]
+                    if 0 <= nr2 < N and 0 <= nc2 < N:
+                        sum2 += board[nr2][nc2]
+
+            max_sum = max(max_sum, sum1, sum2)
+
+    print(f"#{t+1} {max_sum}")
